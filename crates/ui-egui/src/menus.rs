@@ -1274,6 +1274,17 @@ fn route_command(
             filmcraft_engine::find_command(id).map_or(Ok(()), |c| (c.enabled)(&app.session))?;
             return crate::panels::color_dialogs::open_interpret(app, ctx, &params);
         }
+        // local:cut-to-music begin
+        "sequence.cutHighlightsToMusic" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
+            return crate::panels::cut_to_music::open(app, ctx);
+        }
+        "sequence.snapCutsToBeat" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
+            return crate::panels::snap_to_beat::open(app, ctx);
+        }
+        "sequence.insertMarkedClips" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
+            return crate::panels::insert_marked::open(app, ctx);
+        }
+        // local:cut-to-music end
         // Remix Properties… from the menu opens the dialog; with params it applies directly.
         "clip.remix.properties" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
             filmcraft_engine::find_command(id).map_or(Ok(()), |c| (c.enabled)(&app.session))?;

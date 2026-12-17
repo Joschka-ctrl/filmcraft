@@ -39,6 +39,7 @@ pub mod media_browser;
 pub mod media_pool;
 
 use media_pool::OfflineChange;
+pub mod cut_to_music; // local:cut-to-music
 #[cfg(not(target_arch = "wasm32"))]
 mod media_queue;
 pub mod media_watch;
@@ -1000,6 +1001,7 @@ impl Session {
         proxies::poll(self);
         masks::poll(self);
         scene_detect::poll(self);
+        cut_to_music::poll(self); // local:cut-to-music
         stabilizer::poll(self);
         self.poll_reads();
         transcript::poll(self);

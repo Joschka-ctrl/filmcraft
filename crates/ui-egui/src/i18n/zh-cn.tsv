@@ -3813,3 +3813,33 @@
 	AV1 2160p 4K Ultra HD	AV1 2160p 4K 超高清
 	AV1 1920×1080, VBR 1 pass, 14 Mbps target, AAC 320 kbps	AV1 1920×1080，VBR 1 次，目标 14 Mbps，AAC 320 kbps
 	AV1 3840×2160, VBR 1 pass, 35 Mbps target, AAC 320 kbps	AV1 3840×2160，VBR 1 次，目标 35 Mbps，AAC 320 kbps
+# local:cut-to-music begin
+	Choose a song	Choose a song
+	Cut Highlights to Music	Cut Highlights to Music
+	Cut Highlights to Music: the sequence is ready	Cut Highlights to Music: the sequence is ready
+	Done: {clips} clips, {seconds} s	Done: {clips} clips, {seconds} s
+	Duck music under the best clip	Duck music under the best clip
+	Footage folder {n}	Footage folder {n}
+	Looking at the clips… {percent}%	Looking at the clips… {percent}%
+	Slow motion clips (0 to 3)	Slow motion clips (0 to 3)
+	Song file	Song file
+	Song in the project	Song in the project
+	Use the song file below	Use the song file below
+	Cut Highlights to Music…	Cut Highlights to Music…
+	Snap	Snap
+	Snap Cuts to the Beat	Snap Cuts to the Beat
+	Snap Cuts to the Beat…	Snap Cuts to the Beat…
+	Snap Cuts to the Beat: the sequence is ready	Snap Cuts to the Beat: the sequence is ready
+	Tag the clips first	Tag the clips first
+	A copy of the sequence "{name}" is made; the original stays as it is.	A copy of the sequence "{name}" is made; the original stays as it is.
+	Start Cutting	Start Cutting
+	Insert Marked Clips…	Insert Marked Clips…
+	Insert Marked Clips	Insert Marked Clips
+	Insert Marked Clips: the sequence is ready	Insert Marked Clips: the sequence is ready
+	Snap the cuts to the beat afterwards	Snap the cuts to the beat afterwards
+	Use the song on A1	Use the song on A1
+	Done: {inserted} marked clips added, {clips} clips, {seconds} s	Done: {inserted} marked clips added, {clips} clips, {seconds} s
+	Cut Highlights to Music: looking at the clips in the background; the new sequence opens when it is ready	Cut Highlights to Music: looking at the clips in the background; the new sequence opens when it is ready
+	Fill Frame and Follow Rider	Fill Frame and Follow Rider
+	Make Vertical Version	Make Vertical Version
+# local:cut-to-music end

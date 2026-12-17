@@ -1,0 +1,9 @@
+        "sequence.cutHighlightsToMusic" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
+            return crate::panels::cut_to_music::open(app, ctx);
+        }
+        "sequence.snapCutsToBeat" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
+            return crate::panels::snap_to_beat::open(app, ctx);
+        }
+        "sequence.insertMarkedClips" if menu && params.as_object().is_none_or(|m| m.is_empty()) => {
+            return crate::panels::insert_marked::open(app, ctx);
+        }

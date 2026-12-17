@@ -166,6 +166,7 @@ codegen-units = 1
 
 # Keep the complete egui family and native event bridge on reviewed fork commits.
 [patch.crates-io]
+candle-kernels = { path = "D:/dev/patches/candle-kernels-0.11.1" } # local:cut-to-music
 # BEGIN port-kit framework overrides
 krilla = { git = "https://github.com/storytold/craft-libs", rev = "9ed0b22e4e4187e1327f2c9a7180e8b2f7967e8d" }
 hayro = { git = "https://github.com/storytold/craft-libs", rev = "9ed0b22e4e4187e1327f2c9a7180e8b2f7967e8d" }

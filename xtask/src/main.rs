@@ -53,6 +53,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("audio-dsp", 1),
     ("text", 1),
     ("edit", 2),
+    ("cut-to-music", 2), // local:cut-to-music
     ("codecs", 2),
     ("keyframe", 2),
     ("effects", 2),

@@ -11,6 +11,7 @@ pub mod clip_dialogs;
 pub mod clip_mismatch;
 pub mod color_dialogs;
 pub(crate) mod command_forms;
+pub mod cut_to_music; // local:cut-to-music
 pub mod dialogs;
 pub mod effect_controls;
 pub mod effects;
@@ -27,6 +28,7 @@ pub mod home;
 pub mod import_mode;
 pub mod info;
 pub(crate) mod info_dialogs;
+pub mod insert_marked; // local:cut-to-music
 pub mod interchange_export;
 pub mod keyboard;
 pub(crate) mod labels;
@@ -66,6 +68,7 @@ pub mod sequence_settings;
 pub mod settings;
 pub(crate) mod shortcuts;
 pub mod slip_monitor;
+pub mod snap_to_beat; // local:cut-to-music
 pub mod speech_model;
 pub mod text;
 pub mod time_display;

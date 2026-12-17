@@ -1,0 +1,35 @@
+[package]
+name = "filmcraft-cut-to-music"
+description = "Cut Highlights to Music: beat analysis, highlight scoring and beat-aligned cut planning (local feature)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+filmcraft-time = { workspace = true }
+filmcraft-audio-dsp = { workspace = true }
+half = { version = "2", default-features = false }
+
+[dev-dependencies]
+filmcraft-audio-dsp = { workspace = true, features = ["test-util"] }
+proptest = { workspace = true }
+
+# Local visual tagging (SigLIP on the CPU via candle, weights downloaded on first use). Not for wasm builds.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+candle-core = { version = "0.11.1", default-features = false }
+candle-nn = { version = "0.11.1", default-features = false }
+candle-transformers = { version = "0.11.1", default-features = false }
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"] }
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls = { version = "0.23", default-features = false }
+rustls-rustcrypto = { version = "0.0.2-alpha" }
+
+[features]
+# The SigLIP model on an NVIDIA GPU through CUDA (needs the CUDA toolkit to build); without the GPU at run time
+# it falls back to the CPU.
+cuda = ["candle-core/cuda", "candle-nn/cuda", "candle-transformers/cuda"]
