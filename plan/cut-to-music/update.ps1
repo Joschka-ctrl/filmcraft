@@ -43,6 +43,13 @@ function Invoke-Build {
 function Remove-HooksClean {
     [void](Invoke-Hooks 'remove')
     Invoke-Git checkout -- Cargo.lock
+    # With core.autocrlf, files the hooks rewrote with LF endings stay "M" in git status
+    # although their content equals HEAD; git merge/reset may then refuse to touch them.
+    # Check those out again (content is identical, so nothing is lost).
+    $changed = @(Get-Git diff --name-only HEAD | Where-Object { $_ })
+    $flagged = @(Get-Git status --porcelain --untracked-files=no | Where-Object { $_ } | ForEach-Object { $_.Substring(3) })
+    $statOnly = @($flagged | Where-Object { $changed -notcontains $_ })
+    if ($statOnly.Count -gt 0) { Invoke-Git checkout -- @statOnly }
 }
 
 # --- 0. FilmCraft from this checkout must be closed, or the build cannot replace the .exe
@@ -97,14 +104,14 @@ if ($NurPruefen) { Say "Nur geprueft, nichts geaendert."; exit 0 }
 if ($LASTEXITCODE -ne 0) { Say "ABBRUCH: Sichern auf origin/cut-to-music ist fehlgeschlagen. Nichts geaendert."; exit 1 }
 Say "Stand vor dem Update auf origin/cut-to-music gesichert."
 Remove-HooksClean
-$dirty = @(Get-Git status --porcelain --untracked-files=no | Where-Object { $_ -and $_.Substring(3) -ne 'CLAUDE.md' })
+$dirty = @(Get-Git diff --name-only HEAD | Where-Object { $_ -and $_ -ne 'CLAUDE.md' })
 if ($dirty.Count -gt 0) {
     [void](Invoke-Hooks 'apply')
     Say "ABBRUCH: Andere getrackte Dateien sind lokal geaendert: $($dirty -join ', '). Hooks wieder eingesetzt, nichts geaendert."
     exit 1
 }
 # Our CLAUDE.md notes: keep them unless upstream changes CLAUDE.md, then save a copy.
-$claudeLocal = @(Get-Git status --porcelain --untracked-files=no -- CLAUDE.md).Count -gt 0
+$claudeLocal = @(Get-Git diff --name-only HEAD -- CLAUDE.md | Where-Object { $_ }).Count -gt 0
 $claudeUp = @(Get-Git diff --name-only $old $new -- CLAUDE.md).Count -gt 0
 if ($claudeLocal -and $claudeUp) {
     Copy-Item -LiteralPath (Join-Path $Repo 'CLAUDE.md') -Destination (Join-Path $Plan 'CLAUDE.local.md') -Force

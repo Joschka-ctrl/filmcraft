@@ -39,7 +39,6 @@ pub mod media_browser;
 pub mod media_pool;
 
 use media_pool::OfflineChange;
-pub mod cut_to_music; // local:cut-to-music
 #[cfg(not(target_arch = "wasm32"))]
 mod media_queue;
 pub mod media_watch;
@@ -64,6 +63,7 @@ pub mod relink;
 pub mod remix;
 pub mod rolls;
 pub mod scene_detect;
+pub mod cut_to_music; // local:cut-to-music
 pub mod scopes;
 pub mod script_commands;
 pub mod sequence_extras;
